@@ -1,0 +1,11 @@
+cache/
+out/
+broadcast/
+.env
+.env.*
+!.env.example
+.DS_Store
+deployments/31337.json
+node_modules/
+dist/
+*.log

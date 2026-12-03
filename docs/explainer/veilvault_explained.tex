@@ -1,0 +1,336 @@
+% =====================================================================
+%  VeilVault, explained for beginners  (standalone, 2-3 pages A4)
+%  Build:  tectonic veilvault_explained.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=14mm,bottom=15mm,left=16mm,right=16mm,footskip=8mm]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{array,tabularx,booktabs}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- fonts
+\setmainfont{SourceSerifPro}[Extension=.otf,
+  UprightFont=*-Regular, BoldFont=*-Semibold,
+  ItalicFont=*-RegularIt, BoldItalicFont=*-SemiboldIt]
+\setsansfont{SourceSansPro}[Extension=.otf,
+  UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-RegularIt, BoldItalicFont=*-BoldIt]
+\linespread{1.06}
+
+% ---------------------------------------------------------------- colours
+\definecolor{ink}{HTML}{1E2235}
+\definecolor{inksoft}{HTML}{4A5068}
+\definecolor{muted}{HTML}{6B7189}
+\definecolor{uni}{HTML}{E5006F}
+\definecolor{unilight}{HTML}{FFE4F1}
+\definecolor{tealc}{HTML}{0A7F8A}
+\definecolor{teallight}{HTML}{E1F5F6}
+\definecolor{bluec}{HTML}{2D66D6}
+\definecolor{bluelight}{HTML}{EDF2FD}
+\definecolor{amberc}{HTML}{A85A00}
+\definecolor{amberlight}{HTML}{FFF4E2}
+\definecolor{greenc}{HTML}{157A47}
+\definecolor{greenlight}{HTML}{E6F6EC}
+\definecolor{purplec}{HTML}{6D45C9}
+\definecolor{purplelight}{HTML}{F2EDFC}
+\color{ink}
+
+% ---------------------------------------------------------------- layout
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}
+  {\tikz[baseline=(n.base)]\node[fill=uni,text=white,rounded corners=2pt,inner sep=2pt,minimum width=1.35em,font=\sffamily\bfseries\normalsize](n){\thesection};}
+  {0.5em}{}[\vspace{-\parskip}\vspace{3pt}{\color{uni}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{0.9em}{0.3em}
+
+\setlist{itemsep=0.12em,topsep=0.2em,parsep=0pt,leftmargin=1.3em}
+\setlist[itemize,1]{label={\color{uni}\small$\bullet$}}
+\setlist[enumerate,1]{label={\color{uni}\sffamily\bfseries\arabic*.}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}VeilVault, explained for beginners}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{uni}\thepage}
+
+% ---------------------------------------------------------------- helpers
+\newcommand{\term}[1]{\textbf{\color{uni}#1}}
+\newcommand{\money}[1]{\textbf{\color{greenc}#1}}
+\newcommand{\kw}[1]{\textsf{\textbf{\color{purplec}#1}}}
+
+% ---------------------------------------------------------------- boxes
+\tcbset{vvbase/.style={enhanced,breakable,boxrule=0pt,leftrule=3pt,arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=5pt,after skip=6pt,
+  fonttitle=\sffamily\bfseries\small,toptitle=1.5pt,bottomtitle=1.5pt}}
+% Example (blue)
+\newtcolorbox{example}[1][]{vvbase,colback=bluelight,colframe=bluec,
+  colbacktitle=bluec,coltitle=white,title={\faCalculator\enspace Example\ifx&#1&\else: #1\fi}}
+% In plain words (green)
+\newtcolorbox{plainwords}[1][]{vvbase,colback=greenlight,colframe=greenc,
+  colbacktitle=greenc,coltitle=white,title={\faLightbulb[regular]\enspace In plain words\ifx&#1&\else: #1\fi}}
+% Honest limits (amber)
+\newtcolorbox{honest}[1][]{vvbase,colback=amberlight,colframe=amberc,
+  colbacktitle=amberc,coltitle=white,title={\faExclamationTriangle\enspace #1}}
+% Key words (purple)
+\newtcolorbox{keywords}[1][]{vvbase,colback=purplelight,colframe=purplec,
+  colbacktitle=purplec,coltitle=white,title={\faBook\enspace #1}}
+
+\begin{document}
+
+% ================================================================ title
+\begin{tcolorbox}[enhanced,colback=ink,colframe=ink,arc=4pt,boxrule=0pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt,before skip=0pt,after skip=6pt]
+  {\sffamily\color{white}
+  {\fontsize{24}{28}\selectfont\bfseries Veil\textcolor{uni}{Vault}}\hfill
+  {\small\color{white!75!ink} UHI11 Hookathon \textbullet{} theme: Active Management \& Curation}\par
+  \vspace{2pt}
+  {\large A shared pot of trading money, run by a professional manager whose next move stays
+  hidden until the moment it runs, follows the owners' rules, and is scored honestly.}\par}
+\end{tcolorbox}
+
+% ================================================================ 1
+\section{The problem in 60 seconds}
+
+\term{Uniswap} is an exchange run entirely by code. Traders swap one token for another (say ETH for
+USDC) against a \term{pool}: a pile of both tokens that ordinary people have put in.
+Those people are \term{liquidity providers (LPs)}: they deposit two tokens so traders can swap, and in
+return they earn a small fee on every trade.
+
+In modern Uniswap an LP chooses a \term{range}: the price band in which their money is put to
+work. They earn fees only while the price is inside it. A narrow range earns more per dollar, but the
+price leaves it more often, so it needs moving.
+
+\begin{example}[a range (all numbers in this document are illustrative, with ETH at \$2,000)]
+Your money earns fees while ETH is between \money{\$1,800} and \money{\$2,200}.
+If ETH climbs to \money{\$2,300}, your position is \emph{out of range}: it earns \money{\$0} in fees
+until someone moves the range up.
+\end{example}
+
+Because moving ranges well is hard work, many LPs hand their money to a \term{curator}: a
+professional manager who moves the range for them. Today that creates three problems:
+\begin{itemize}
+  \item \textbf{Front-running.} Before a transaction is included on the blockchain, it waits in a public
+  queue called the \term{mempool}. A bot can read the curator's ``move the range'' order there and trade
+  just before and just after it, at the LPs' expense. Profit that bots make from the order of
+  transactions is called \term{MEV}.
+  \item \textbf{Copycats.} Rival vaults copy the curator's moves for free, so the curator's skill stops
+  being worth anything.
+  \item \textbf{No honest scorecard.} LPs cannot easily tell a skilled curator from a lucky one, or see
+  whether bad calls were quietly dropped.
+\end{itemize}
+
+\begin{example}[front-running today (illustrative numbers)]
+ETH is at \money{\$2,000}. A curator managing \money{\$1,000,000} sends ``move our range to
+\$2,000--\$2,600''. A bot spots it in the mempool, buys ETH first and pushes the price up, so the vault
+sets up its new position at a bad price. Right after, the bot trades back the other way. The LPs end up
+roughly \money{\$3,000} poorer, and that money is now the bot's.
+\end{example}
+
+\begin{keywords}[Key words, in one sentence each]
+\small
+\begin{multicols}{2}
+\raggedright
+\kw{Hook}: a small program Uniswap v4 calls at set moments, e.g.\ before a swap or before liquidity is added.\par
+\kw{Vault}: a shared pot run by one curator; LPs own it together.\par
+\kw{Shares}: your slice of the vault; 10 shares of a 100-share vault = 10\% of the pot.\par
+\kw{Mandate}: the LPs' rules the curator must obey, fixed when the vault is created.\par
+\kw{Fingerprint (hash)}: a short code computed from a plan; the same plan always gives the same code,
+but the code cannot be turned back into the plan.\par
+\columnbreak\kw{Salt}: a secret random number mixed into the plan so nobody can guess it by trying likely ranges.\par
+\kw{Commit-reveal}: first publish only the fingerprint, later show the full plan, which must match it.\par
+\kw{Benchmark}: what LPs would have had if they had simply held their tokens.\par
+\kw{High-water mark}: the best value a share has ever reached; fees are only paid above it.\par
+\kw{ZK proof}: a short mathematical receipt showing a computation was done right, checkable in seconds.\par
+\kw{Private RPC}: a way to send a transaction that skips the public mempool.\par
+\end{multicols}
+\end{keywords}
+
+% ================================================================ 2
+\section{How VeilVault works}
+
+VeilVault is a Uniswap v4 \term{hook}. When a curator's vault is created, its \term{mandate} (the LPs'
+rules) is fixed. For example: a range at most 40\% wide; its middle within 20\% of today's price; at least
+1 day between moves; at least 2 hours between commit and execute; and a 24-hour deadline to execute.
+After that, every move follows the same five steps:
+
+\begin{center}
+\begin{tikzpicture}[
+  stp/.style={draw=#1,fill=#1!10,very thick,rounded corners=3pt,minimum width=27mm,minimum height=9mm,
+              align=center,font=\sffamily\bfseries\small,text=ink},
+  capt/.style={font=\sffamily\scriptsize,text=inksoft,align=center,text width=29mm,anchor=north},
+  arr/.style={-{Stealth[length=2.6mm]},thick,draw=muted}]
+  \node[stp=bluec]   (a) at (0,0)    {1\enspace Deposit};
+  \node[stp=purplec] (b) at (3.6,0)  {2\enspace Commit};
+  \node[stp=muted]   (c) at (7.2,0)  {3\enspace Wait};
+  \node[stp=uni]     (d) at (10.8,0) {4\enspace Reveal\\\& Execute};
+  \node[stp=greenc]  (e) at (14.4,0) {5\enspace Record\\\& Score};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[arr] (\x) -- (\y);
+  \node[capt] at ($(a.south)+(0,-1.5mm)$) {LPs put in ETH + USDC and get shares};
+  \node[capt] at ($(b.south)+(0,-1.5mm)$) {curator posts only the plan's fingerprint};
+  \node[capt] at ($(c.south)+(0,-1.5mm)$) {plan hidden; minimum waiting time};
+  \node[capt] at ($(d.south)+(0,-1.5mm)$) {one transaction shows the plan and runs it};
+  \node[capt] at ($(e.south)+(0,-1.5mm)$) {result vs.\ ``just hold'' goes on the record};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{Deposit.} LPs put ETH and USDC into a curator's vault and receive shares. The hook itself
+  holds the vault's single Uniswap position, and it blocks anyone from adding liquidity to that pool
+  directly, so all the money in it goes through the vault and its rules. A newcomer pays for exactly
+  their slice of what the vault already holds, so a deposit can never move the other LPs' money.
+  \item \textbf{Commit.} The curator posts only a fingerprint of the plan. The plan contains the new range,
+  a \term{price-safety band} (``only run this if the price is still between \ldots''), and a salt.
+  Everyone can see \emph{that} a plan exists and \emph{when} it was made; nobody can see \emph{what} it is.
+  \item \textbf{Wait.} The plan stays hidden for at least the minimum waiting time (2 hours here), and
+  must run before the deadline (24 hours) or it expires.
+  \item \textbf{Reveal \& Execute.} After the waiting time and before the deadline, one transaction shows
+  the plan and runs it immediately. The hook checks four things: the plan matches the fingerprint, it
+  obeys the mandate, the pool's price right now is inside the committed band, and the price has not been
+  pushed earlier in the same block (a ``sandwich'' guard). Tokens that don't fit
+  the new range's mix simply wait in the vault (a simplification in version 1).
+  \item \textbf{Record \& score.} The result is written into the curator's public track record
+  (section~4).
+\end{enumerate}
+
+\begin{example}[the same move with VeilVault: what the bot sees]
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\sffamily\bfseries}p{19mm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\textcolor{bluec}{When} & \textsf{\textbf{\color{bluec}What happens}} & \textsf{\textbf{\color{bluec}What the bot sees}}\\\midrule
+Mon 10:00 & Curator commits fingerprint \texttt{0x7a3f\ldots} & ``Vault 12 has a plan.'' Not which range. \\
+Mon 10:00 to 14:00 & Waiting time & Nothing new. Guessing is useless: the salt changes the fingerprint. \\
+Mon 14:00 & One transaction reveals \$2,000--\$2,600, band \$1,980--\$2,020, and the salt, then executes & If sent privately: the plan only when it has already run. Too late to trade first. \\
+Afterwards & New range is live & The range is public now; a copycat can follow, but one move late. \\
+\end{tabularx}
+\end{example}
+
+\begin{example}[the price-safety band]
+The curator committed the band \money{\$1,980--\$2,020}. A bot pushes ETH to \money{\$2,050} just before
+the reveal. \$2,050 is outside the band, so the hook refuses: the plan does not run, and the LPs' money is
+\emph{not} re-positioned at the manipulated price. The bot paid trading fees, and the move it was hunting never happened.
+\end{example}
+
+% ================================================================ 3
+\section{Why the fingerprint matters}
+
+Hiding the plan from bots is only part of the story. The commitment does three more things:
+\begin{itemize}
+  \item \textbf{Proof of foresight.} The curator is scored from the moment of the commitment, so the
+  record measures real prediction, not hindsight.
+  \item \textbf{No hiding of bad calls.} Every commitment is public and ends as either ``executed'' or
+  ``expired''. Expired or skipped plans count against the curator. They cannot drop their bad calls or
+  backdate their good ones.
+  \item \textbf{Rules enforced by code.} A plan that breaks the mandate simply cannot run.
+\end{itemize}
+
+\begin{example}[foresight vs.\ hindsight (illustrative)]
+\textbf{Curator A} commits on Monday, with ETH at \money{\$2,000}, to move to \$2,000--\$2,600. By Wednesday
+ETH is at \money{\$2,300}. \textbf{Curator B} waits, sees the rise, and moves to a similar range on
+Wednesday. They end up in nearly the same place, but A's record starts at \$2,000 (she predicted the move)
+while B's starts at \$2,300 (he reacted to it). The scorecard shows the difference.
+\end{example}
+
+\begin{plainwords}
+Sending a transaction privately hides it for a few seconds. The fingerprint does something different: it
+pins down \emph{when} the curator made the call and proves they made it, in public, before anyone knew the
+outcome. That is what makes the score honest.
+\end{plainwords}
+
+% ================================================================ 4
+\section{Keeping score honestly}
+
+Each commitment opens a scoring period that closes at the curator's next commitment, even if the plan
+expired. At the close, the vault's value per share is compared with a \term{benchmark}: simply
+\emph{holding} the tokens the vault had at the moment of the commitment. The contract computes this itself,
+from the pool's current price, so nobody has to be trusted.
+
+\textbf{The curator is paid only for real outperformance.} The \term{performance fee} is charged only on
+value above a ``just hold'' basket \emph{and} above the \term{high-water mark}. That basket only resets when a
+fee is actually paid, so committing again and again cannot make an earlier loss disappear.
+
+\begin{example}[the performance fee (illustrative: fee rate 20\%)]
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\textbf{Beating the benchmark.} A \money{\$100,000} vault grows \money{+6\%} (\$6,000).
+Just holding would have made \money{+4\%} (\$4,000). The extra is \money{2\%} (\$2,000).
+Fee: 20\% of 2\% = \money{0.4\%}, i.e.\ \money{\$400}. LPs keep \money{\$5,600}.
+&
+\textbf{High-water mark.} A share once peaked at \money{\$1,100}, fell to \money{\$1,000}, and is now back at
+\money{\$1,080}. It is still below its best, so the fee is \money{\$0}. Fees start again only above \$1,100.
+\end{tabularx}
+\end{example}
+
+\textbf{Checking the rules against real history (Brevis).} Before joining, an LP wants to know: is this
+curator's mandate sensible for this market? VeilVault uses \term{Brevis}, a \emph{ZK coprocessor}: it reads
+past blockchain data off-chain and hands the contract the answer together with a \term{zero-knowledge (ZK)
+proof}, which the contract checks cheaply. (On Unichain, which Brevis doesn't serve, it checks storage proofs itself.) It answers: \emph{over the last 64 evenly spaced
+moments, how often did the price move by less than half of this vault's widest allowed range?} Nobody can
+cherry-pick: the market (a deep reference pool for the pair) is fixed by an admin, the 64 moments are fixed by
+the contract from the current block, all 64 must be used, and the width is the vault's own rule.
+
+\begin{example}[a range-fit check (illustrative)]
+Curator X's widest allowed range is about 12\% wide. A proof shows that, over the last 64 hours of the
+main ETH/USDC pool, the price moved by less than half of that between two hours \money{53 of 63 times}
+(84\%), and the biggest single move was 12\%. Curator Y allows only 1\%-wide ranges: \money{9 of 63} (14\%).
+An LP can see that Y's rules will leave the money out of range most of the time.
+\end{example}
+
+% ================================================================ 5
+\section{Many curators, easy switching}
+
+One VeilVault hook hosts many curator vaults side by side. Because each has an honest public scorecard, LPs
+can compare them, and an LP can move their shares from one curator to another in \emph{a single step}
+(the theme's ``curated LP networks'' and ``strategy migration''). Hidden plans matter even more here: rival
+curators in the same network cannot copy each other's next move.
+
+\begin{example}[switching (illustrative)]
+Alice has \money{\$10,000} with Curator X, whose record trails ``just hold'' while Curator Y beats it.
+In one transaction she moves it to Y's vault, instead of withdrawing, re-balancing and depositing again.
+\end{example}
+
+% ================================================================ 6
+\section{What it does \emph{not} do}
+
+\begin{honest}[Honest limits]
+\begin{itemize}
+  \item \textbf{Hidden only until it runs.} Once a plan executes, the new range is visible on-chain.
+  Copycats are always \emph{one move behind}; they are not blocked forever.
+  \item \textbf{The reveal must be sent privately.} The reveal transaction should go through a private RPC,
+  or run on a chain without a public mempool (such as Unichain). Otherwise a bot could still see it in the
+  instant before it executes.
+  \item \textbf{The band limits MEV; it does not remove it.} Inside the \$1,980--\$2,020 band, a bot can still
+  nudge the price a little, from \$2,000 to \$2,015 for instance.
+  \item \textbf{Version 1 is simple.} Leftover tokens that don't fit the new range sit idle. The backtest
+  works within one chain.
+\end{itemize}
+\end{honest}
+
+% ================================================================ 7
+\section{Summary}
+
+\begin{itemize}
+  \item LPs pool money in a curator's vault; the hook owns the position and enforces the LPs' rules.
+  \item The curator commits a fingerprint first and reveals and executes later, so bots and copycats can't
+  see the plan in advance.
+  \item A price-safety band makes the plan refuse to run if someone has pushed the price.
+  \item Every commitment is public and scored from the moment it was made: no hindsight, no hidden bad calls.
+  \item Fees are paid only above ``just hold'' and the high-water mark; LPs can switch curators in one step.
+  \item Proofs over real price history (Brevis or on-chain) check each curator's rules, with no cherry-picking.
+\end{itemize}
+
+\end{document}

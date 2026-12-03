@@ -1,0 +1,13 @@
+{
+  "appVkHash": "0x2bd0f0791151e98f8394ebe99baca4930cd4047d76e1bd81272da2a23d47add0",
+  "brevisSdk": "v0.3.33",
+  "brevisVkHash": null,
+  "circuit": "veilvault/circuit BacktestCircuit",
+  "constraints": 1866380,
+  "demoOutput": "0x0000000000000007000000000004444c5dc75cb358380d2e3de08a90da8cac368d67cd2f2d8aaa5cc531768e0fa3b1d205c5c5de60da078e1f59bdfc01406f400000012c00400004b000350004b0000039d27cf1897cf023",
+  "dummyCommitment": "0x01",
+  "note": "Demo proof over mock storage samples, made with the offline input builder. Verified locally; not submitted to Brevis.",
+  "outputCommitment": "0xc74928687ed925a4f8053a96fe561da9c5726e769b1e39f59c3bfe457386e84a",
+  "proofSystem": "PLONK on BN254 (gnark, Brevis fork)",
+  "srs": "kzg_srs_100800000_bn254_MAIN_IGNITION"
+}

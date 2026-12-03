@@ -1,0 +1,16 @@
+{
+  "firstTick": -200311,
+  "inRange": 53,
+  "lastTick": -200669,
+  "maxMove": 1200,
+  "output": "0x0000000000000007000000000004444c5dc75cb358380d2e3de08a90da8cac368d67cd2f2d8aaa5cc531768e0fa3b1d205c5c5de60da078e1f59bdfc01406f400000012c00400004b000350004b0000039d27cf1897cf023",
+  "poolId": "0x21c67e77068de97969ba93d4aab21826d33ca12bb9f565d8496e8fda8a82ca27",
+  "poolManager": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+  "poolSlot": "0xda8cac368d67cd2f2d8aaa5cc531768e0fa3b1d205c5c5de60da078e1f59bdfc",
+  "samples": 64,
+  "startBlock": 21000000,
+  "step": 300,
+  "sumMove": 14802,
+  "vaultId": 7,
+  "width": 1200
+}

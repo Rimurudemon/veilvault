@@ -1,0 +1,4 @@
+[tools]
+"aqua:foundry-rs/foundry" = "1.7.1"
+go = "1.26.11"
+node = "24.22.2"
