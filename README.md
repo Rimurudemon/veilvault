@@ -41,7 +41,7 @@ Curated LP vaults show their hand on-chain:
 8. **Many curators.** One hook hosts many vaults. LPs can `migrate` their shares to another curator's vault for the same pair in one step.
 9. **Proven "range-fit" backtest** ([below](#the-range-fit-backtest)). It is a proof over the chain's real price history of how well a mandate's range width fits the pair's actual volatility. It is delivered in one of two ways:
    - **On-chain history proofs** (EIP-2935 block hashes plus Merkle-Patricia storage proofs). This path is live on Unichain Sepolia.
-   - **Brevis ZK proofs**, for chains where Brevis runs (the partner integration).
+   - **Brevis ZK proofs**, for chains where Brevis runs.
 
 ### Hook callbacks
 
@@ -76,7 +76,7 @@ It then stores the tick. The proofs are checked with OpenZeppelin's audited `Tri
 - **Limit:** each sample must be recorded within 8191 blocks (about 2.3 h on Unichain) of its block. Recorded samples are kept and shared by every vault, so a keeper can record as it goes for longer windows.
 - **Tooling:** [`script/run_backtest.sh`](script/run_backtest.sh) requests a backtest, fetches the 64 proofs ([`script/fetch_samples.sh`](script/fetch_samples.sh)), records them in batches and finalizes.
 
-### Path 2: Brevis (ZK coprocessor), the partner integration
+### Path 2: Brevis (ZK coprocessor), an optional proof path
 
 | Where | What |
 |---|---|
@@ -113,7 +113,7 @@ Anyone can request a backtest.
 - **Scope:** same-chain only. Brevis's documented deployments list Ethereum → Arbitrum, and I found no Unichain deployment. So on Unichain, results come from path 1. The Brevis path stays for chains where Brevis runs, and for history older than 8191 blocks.
 - **Honest naming:** this checks whether a range width fits a pair's real volatility. It is not a full simulation of a strategy.
 
-No other partner integrations.
+No partner integrations.
 
 ## Repository layout
 
