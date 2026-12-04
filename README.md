@@ -113,7 +113,20 @@ Anyone can request a backtest.
 - **Scope:** same-chain only. Brevis's documented deployments list Ethereum → Arbitrum, and I found no Unichain deployment. So on Unichain, results come from path 1. The Brevis path stays for chains where Brevis runs, and for history older than 8191 blocks.
 - **Honest naming:** this checks whether a range width fits a pair's real volatility. It is not a full simulation of a strategy.
 
-No partner integrations.
+## Partner integrations
+
+**Unichain.** VeilVault is deployed and running on Unichain Sepolia (chain 1301), and its backtest is proven from Unichain's own block-hash history.
+
+- **Deployment:** the hook, the backtest contract and the test pools are deployed against Uniswap's PoolManager on Unichain Sepolia by [`script/DeployVeilVault.s.sol`](script/DeployVeilVault.s.sol). Addresses are in [`deployments/1301.json`](deployments/1301.json) and [below](#live-on-unichain-sepolia-chain-1301).
+- **Unichain's EIP-2935 block hashes:** [`src/VeilVaultBacktest.sol`](src/VeilVaultBacktest.sol)
+  - reads Unichain's block-hash history contract ([`HISTORY_STORAGE`](src/VeilVaultBacktest.sol#L57), [`_blockHash`](src/VeilVaultBacktest.sol#L281)) to check each submitted block header;
+  - verifies the storage proof of a pool's Slot0 against that header in [`recordSamples`](src/VeilVaultBacktest.sol#L213);
+  - scores the vault's range width over the proven samples in [`finalizeFromHistory`](src/VeilVaultBacktest.sol#L224). No oracle is involved.
+- **Tested with real Unichain Sepolia blocks:** [`test/VeilVaultHistoryProof.t.sol`](test/VeilVaultHistoryProof.t.sol), using [`test/fixtures/history_samples.json`](test/fixtures/history_samples.json).
+- **Live result:** vault 0's first backtest was proven from 64 real Unichain Sepolia samples ([details](#live-on-unichain-sepolia-chain-1301)).
+- **Frontend:** the app targets Unichain Sepolia ([`frontend/src/lib/chain.ts`](frontend/src/lib/chain.ts)). It builds and checks the block headers in the browser and submits the proofs ([`frontend/src/lib/proofs.ts`](frontend/src/lib/proofs.ts)).
+
+Brevis is not a partner integration here: the Brevis path above has not run on Brevis's network.
 
 ## Repository layout
 
